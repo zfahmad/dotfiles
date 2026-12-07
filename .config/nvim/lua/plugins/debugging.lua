@@ -16,6 +16,15 @@ return {
                 args = { "--interpreter=dap", "--eval-command", "set print pretty on" },
             }
 
+            dap.adapters.codelldb = {
+                type = "server",
+                port = "${port}",
+                executable = {
+                    command = vim.fn.stdpath("data") .. "/mason/bin/codelldb",
+                    args = { "--port", "${port}" },
+                },
+            }
+
             -- Example Python adapter (adjust for your language)
             -- dap.adapters.python = {
             --     type = "executable",
@@ -34,7 +43,7 @@ return {
             dap.configurations.c = {
                 {
                     name = "Launch",
-                    type = "gdb",
+                    type = "codelldb",
                     request = "launch",
                     program = function()
                         return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
@@ -45,7 +54,7 @@ return {
                 },
                 {
                     name = "Select and attach to process",
-                    type = "gdb",
+                    type = "codelldb",
                     request = "attach",
                     program = function()
                         return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
@@ -58,7 +67,7 @@ return {
                 },
                 {
                     name = "Attach to gdbserver :1234",
-                    type = "gdb",
+                    type = "codelldb",
                     request = "attach",
                     target = "localhost:1234",
                     program = function()

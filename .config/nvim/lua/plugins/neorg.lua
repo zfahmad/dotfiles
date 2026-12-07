@@ -2,12 +2,11 @@ return {
     "nvim-neorg/neorg",
     -- build = ":Neorg sync-parsers",
     lazy = false,
-    -- version = "*",
-    version = false,
+    version = "*",
+    -- version = false,
     dependencies = {
         {
             "nvim-neorg/neorg-telescope",
-            -- "nvim-neorg/tree-sitter-norg",
         },
     },
     config = function()
@@ -39,6 +38,7 @@ return {
                 ["core.integrations.telescope"] = {},
                 ["core.integrations.nvim-cmp"] = {},
                 ["core.export"] = {},
+                ["core.export.markdown"] = {},
             },
         })
         vim.api.nvim_create_autocmd("FileType", {
